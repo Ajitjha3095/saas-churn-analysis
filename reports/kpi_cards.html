@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Churn — KPI Cards (Top 5)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 32px 24px;
+  }
+  .header { text-align: center; margin-bottom: 8px; }
+  .header h1 { font-size: 28px; color: #f8fafc; margin-bottom: 6px; }
+  .header p { color: #94a3b8; font-size: 14px; }
+  .header .badge {
+    display: inline-block; background: #1e293b; color: #38bdf8;
+    padding: 4px 14px; border-radius: 999px; font-size: 12px;
+    margin-top: 10px; border: 1px solid #334155;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    max-width: 1280px;
+    margin: 28px auto 0;
+  }
+  .card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 24px;
+    position: relative;
+    text-align: center;
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #38bdf8; }
+  .card .icon { font-size: 32px; margin-bottom: 10px; }
+  .card h3 { font-size: 14px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+  .card .value {
+    font-size: 36px; font-weight: 800; color: #38bdf8;
+    margin: 8px 0;
+  }
+  .card .value .placeholder { color: #64748b; font-size: 24px; font-weight: 600; }
+  .card .value .danger { color: #f87171; }
+  .card .value .warning { color: #fbbf24; }
+  .card .formula {
+    font-family: 'Consolas', monospace; font-size: 11px;
+    color: #a5b4fc; background: #0f172a;
+    padding: 6px 8px; border-radius: 6px; margin: 10px 0;
+    word-break: break-word;
+  }
+  .card .why { font-size: 12px; color: #94a3b8; line-height: 1.5; }
+  .footer {
+    text-align: center; color: #64748b; font-size: 12px;
+    margin-top: 32px;
+  }
+  .footer code { color: #94a3b8; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 SaaS Customer Churn — Top 5 KPIs</h1>
+  <p>B2B SaaS Subscription Analysis · 24 months · ~7,000 customers</p>
+  <span class="badge">5 KPIs · Fill in each value as you calculate it</span>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="icon">👥</div>
+    <h3>Total Customers</h3>
+    <div class="value"><span class="placeholder">—</span></div>
+    <div class="formula">COUNT(CustomerID)</div>
+    <div class="why">Total customer base size</div>
+  </div>
+
+  <div class="card">
+    <div class="icon">📉</div>
+    <h3>Churn Rate</h3>
+    <div class="value"><span class="placeholder">— %</span></div>
+    <div class="formula">Churned ÷ Total × 100</div>
+    <div class="why">% of customers who left — headline metric</div>
+  </div>
+
+  <div class="card">
+    <div class="icon">💰</div>
+    <h3>MRR</h3>
+    <div class="value"><span class="placeholder">₹ —</span></div>
+    <div class="formula">SUM(MonthlyRevenue of active)</div>
+    <div class="why">Current monthly recurring revenue</div>
+  </div>
+
+  <div class="card">
+    <div class="icon">💸</div>
+    <h3>MRR Lost to Churn</h3>
+    <div class="value"><span class="placeholder">₹ —</span></div>
+    <div class="formula">SUM(MonthlyRevenue of churned)</div>
+    <div class="why">Revenue bleeding every month</div>
+  </div>
+
+  <div class="card">
+    <div class="icon">⚠️</div>
+    <h3>At-Risk Customers</h3>
+    <div class="value"><span class="placeholder">—</span></div>
+    <div class="formula">Active + RiskScore ≥ 4</div>
+    <div class="why">Customers who may churn next</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  How to use: calculate each KPI in your notebook, then replace the <code>—</code> with your value.<br>
+  Project: SaaS Churn Analysis · Single-Page Dashboard
+</div>
+
+</body>
+</html>

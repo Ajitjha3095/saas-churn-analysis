@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Large BI files — keep the published .pbix / .twb, block only huge extracts
+*.twbx
+*.hyper
+*.pbix.tmp
+
+# Editor
+.vscode/
+.idea/
